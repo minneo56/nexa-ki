@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nexa KI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Nexa KI</title>
+<style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f8fafc;min-height:100vh}
+.app{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:12px;padding:16px 4px;border-bottom:1px solid #263247}
+.logo{width:44px;height:44px;border-radius:14px;background:#2563eb;display:grid;place-items:center;font-size:24px}
+.brand{font-size:19px;font-weight:750}.sub{font-size:12px;color:#94a3b8;margin-top:3px}
+#chat{flex:1;overflow:auto;padding:22px 2px;display:flex;flex-direction:column;gap:14px}
+.welcome{text-align:center;margin:auto 0;color:#cbd5e1}.welcome h1{font-size:26px;color:white;margin:0 0 8px}
+.msg{max-width:88%;padding:13px 15px;border-radius:18px;line-height:1.45;white-space:pre-wrap}
+.bot{align-self:flex-start;background:#1e293b;border-bottom-left-radius:5px}.user{align-self:flex-end;background:#2563eb;border-bottom-right-radius:5px}
+.composer{display:flex;gap:9px;padding:12px 0 16px;border-top:1px solid #263247}
+input{flex:1;min-width:0;background:#1e293b;border:1px solid #334155;border-radius:15px;padding:14px;color:white;font-size:16px;outline:none}
+button{border:0;border-radius:15px;background:#2563eb;color:white;padding:0 18px;font-size:18px;font-weight:700}
+.note{font-size:11px;color:#94a3b8;text-align:center;padding-bottom:10px}
+</style>
+</head>
+<body><main class="app">
+<header><div class="logo">✦</div><div><div class="brand">Nexa KI</div><div class="sub">Dein persönlicher KI-Assistent</div></div></header>
+<section id="chat"><div class="welcome"><h1>Hallo! Ich bin Nexa 👋</h1>Was möchtest du heute wissen?</div></section>
+<form class="composer" id="form"><input id="prompt" autocomplete="off" placeholder="Schreibe Nexa eine Nachricht …" aria-label="Nachricht"><button aria-label="Senden">↑</button></form>
+<div class="note">Dies ist zunächst die App-Oberfläche. Für echte KI-Antworten muss noch ein KI-Dienst verbunden werden.</div>
+</main>
+<script>
+const chat=document.getElementById('chat'), form=document.getElementById('form'), input=document.getElementById('prompt');
+function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.appendChild(el);chat.scrollTop=chat.scrollHeight;}
+form.addEventListener('submit',e=>{e.preventDefault();const s=input.value.trim();if(!s)return;const w=chat.querySelector('.welcome');if(w)w.remove();add(s,'user');input.value='';add('Danke für deine Nachricht! Meine Chat-Oberfläche ist bereit. Die Verbindung zu einem KI-Modell wird als nächster Schritt eingerichtet.','bot');});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
